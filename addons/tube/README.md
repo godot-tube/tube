@@ -24,7 +24,7 @@ As it is, Tube is a great option for:
 
 There’s no strict technical limit on the number of players in a session, but each additional player increases the load on the server peer.
 
-Tube was developed and tested with Godot 4.7.2, and it may also work with other Godot 4.x versions. It is not compatible with Godot 3.
+Tube was developed and tested with Godot 4.8, and it may also work with other Godot 4.x versions. It is not compatible with Godot 3.
 
 ## How to use
 
