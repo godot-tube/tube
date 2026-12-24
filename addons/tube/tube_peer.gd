@@ -77,7 +77,7 @@ const TRACKER_OFFER_ID_CHARS := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk
 
 
 var id: int
-var traker_offer_id : StringName = ""
+var tracker_offer_id : StringName = ""
 
 var valid := true
 var error_message: String
@@ -136,11 +136,11 @@ func generate_tracker_offer_id() -> void:
 	for byte in random_bytes:
 		offer_id += TRACKER_OFFER_ID_CHARS.substr(byte % TRACKER_OFFER_ID_CHARS.length(), 1)
 	
-	traker_offer_id = offer_id
+	tracker_offer_id = offer_id
 
 
 func has_tracker_offer_id() -> bool:
-	return not traker_offer_id.is_empty()
+	return not tracker_offer_id.is_empty()
 
 
 func _initialize(p_config: Dictionary) -> Error:
@@ -252,7 +252,6 @@ func _on_ice_candidate_created(p_media: String, p_index: int, p_sdp: String):
 
 func _add_candidates_to_description() -> void:
 	# Build tracker SDP with gathered ICE candidates.
-	var description: Dictionary = local_session_description.duplicate()
 	local_session_description.sdp = local_session_description.sdp.trim_suffix("\r\n")
 
 	for candidate in ice_candidates:

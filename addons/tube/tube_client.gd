@@ -580,7 +580,7 @@ func _handle_tracker_answer(data: Dictionary, p_tracker: TubeTracker):
 		return
 	
 	var offer_id := TubeTracker.get_offer_id_from_answer_data(data)
-	if not peer.has_tracker_offer_id() or offer_id != peer.traker_offer_id:
+	if not peer.has_tracker_offer_id() or offer_id != peer.tracker_offer_id:
 		p_tracker.raise_warning("answer offer_id does not match pending offer")
 		return
 	
@@ -621,7 +621,7 @@ func _handle_tracker_offer(data: Dictionary, p_tracker: TubeTracker):
 	if peer.remote_session_description.is_empty():
 		var type := TubeTracker.get_type_from_offer_data(data)
 		var sdp := TubeTracker.get_sdp_from_offer_data(data)
-		peer.traker_offer_id = TubeTracker.get_offer_id_from_offer_data(data)
+		peer.tracker_offer_id = TubeTracker.get_offer_id_from_offer_data(data)
 		if peer.set_remote_description(type, sdp): # error
 			return
 
@@ -682,7 +682,7 @@ func _send_signaling_data(p_peer: TubePeer, p_tracker: TubeTracker = null):
 			i_tracker.send_offer(
 				info_hash,
 				peer_id_hash,
-				p_peer.traker_offer_id,
+				p_peer.tracker_offer_id,
 				p_peer.local_session_description,
 			)
 		else:
@@ -690,7 +690,7 @@ func _send_signaling_data(p_peer: TubePeer, p_tracker: TubeTracker = null):
 				info_hash,
 				peer_id_hash,
 				to_peer_id_hash,
-				p_peer.traker_offer_id,
+				p_peer.tracker_offer_id,
 				p_peer.local_session_description,
 			)
 
