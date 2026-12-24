@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dujkendqt6ls1"]
+[gd_scene format=3 uid="uid://dujkendqt6ls1"]
 
 [ext_resource type="Theme" uid="uid://bcibt73qths3g" path="res://addons/tube/inspector/theme.tres" id="1_xsva5"]
 [ext_resource type="Script" uid="uid://c6txv1voyurrl" path="res://addons/tube/inspector/tube_inspector.gd" id="2_6ede3"]
@@ -11,32 +11,32 @@
 [ext_resource type="PackedScene" uid="uid://btfc8o5xfs14w" path="res://addons/tube/inspector/messages_container.tscn" id="7_6bfdn"]
 [ext_resource type="PackedScene" uid="uid://bi8vgsoslhvrb" path="res://addons/tube/inspector/message_control.tscn" id="8_pnoa1"]
 
-[node name="TubeInspector" type="PanelContainer"]
+[node name="TubeInspector" type="PanelContainer" unique_id=1230064589]
 offset_right = 524.0
 offset_bottom = 565.0
 theme = ExtResource("1_xsva5")
 script = ExtResource("2_6ede3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=226570927]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderContainer" type="MarginContainer" parent="VBoxContainer"]
+[node name="HeaderContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1741867251]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HeaderContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HeaderContainer" unique_id=1508224354]
 layout_mode = 2
 theme_type_variation = &"PanelH1Container"
 
-[node name="HeaderButton" type="Button" parent="VBoxContainer/HeaderContainer"]
+[node name="HeaderButton" type="Button" parent="VBoxContainer/HeaderContainer" unique_id=1970011148]
 layout_mode = 2
 theme_type_variation = &"ButtonFlat"
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("3_v58fy")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HeaderContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HeaderContainer" unique_id=1020191706]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -44,23 +44,23 @@ theme_override_constants/margin_top = 9
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 9
 
-[node name="VContainer" type="VBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer"]
+[node name="VContainer" type="VBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer" unique_id=1642441845]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="SessionContainer" type="HBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer"]
+[node name="SessionContainer" type="HBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer" unique_id=386568404]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer" unique_id=1932114010]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Session"
 
-[node name="SessionLineEdit" type="LineEdit" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer"]
+[node name="SessionLineEdit" type="LineEdit" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer" unique_id=1218718796]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 40)
 layout_mode = 2
@@ -69,21 +69,21 @@ text = "ABCDE"
 placeholder_text = "Enter session id"
 alignment = 1
 
-[node name="JoinButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer"]
+[node name="JoinButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer" unique_id=88938490]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 40)
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "JOIN"
 
-[node name="CreateButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer"]
+[node name="CreateButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer" unique_id=1281096148]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 40)
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "CREATE"
 
-[node name="CloseButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer"]
+[node name="CloseButton" type="Button" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/SessionContainer" unique_id=701802530]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(96, 0)
@@ -91,18 +91,18 @@ layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "QUIT"
 
-[node name="PeerContainer" type="HBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer"]
+[node name="PeerContainer" type="HBoxContainer" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer" unique_id=1649914403]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/PeerContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/PeerContainer" unique_id=122100847]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Peer"
 
-[node name="PeerLabel" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/PeerContainer"]
+[node name="PeerLabel" type="Label" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer/PeerContainer" unique_id=367152289]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(208, 0)
 layout_mode = 2
@@ -110,47 +110,47 @@ size_flags_vertical = 1
 theme_type_variation = &"HeaderLarge"
 text = "0000000000000000000"
 
-[node name="SessionIndicator" type="Panel" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer"]
+[node name="SessionIndicator" type="Panel" parent="VBoxContainer/HeaderContainer/MarginContainer/VContainer" unique_id=1455300589]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(4, 4)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"PanelIndicator"
 
-[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer" unique_id=1932625279]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SocketsContainer" type="HSplitContainer" parent="VBoxContainer/VSplitContainer"]
+[node name="SocketsContainer" type="HSplitContainer" parent="VBoxContainer/VSplitContainer" unique_id=1338138925]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.35
 
-[node name="TrackersPanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer"]
+[node name="TrackersPanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer" unique_id=1123108918]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PanelH1Container"
 
-[node name="TrackersPanel" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer"]
+[node name="TrackersPanel" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer" unique_id=1653558484]
 layout_mode = 2
 
-[node name="LocalSignalingContainer" type="MarginContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel"]
+[node name="LocalSignalingContainer" type="MarginContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel" unique_id=670650634]
 layout_mode = 2
 
-[node name="LocalSignalingButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer"]
+[node name="LocalSignalingButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer" unique_id=184778836]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 theme_type_variation = &"ButtonFlat"
 toggle_mode = true
 button_group = ExtResource("3_v58fy")
 
-[node name="Container" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer"]
+[node name="Container" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer" unique_id=231427122]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LocalSignalingIndicator" type="Panel" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer/Container"]
+[node name="LocalSignalingIndicator" type="Panel" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer/Container" unique_id=641704681]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 8)
 layout_mode = 2
@@ -159,15 +159,15 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_type_variation = &"PanelIndicator"
 
-[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer/Container"]
+[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/LocalSignalingContainer/Container" unique_id=1552233721]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Local signaling"
 
-[node name="TrackerHeader" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel"]
+[node name="TrackerHeader" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel" unique_id=842632577]
 layout_mode = 2
 
-[node name="TrackersIndicator" type="Panel" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/TrackerHeader"]
+[node name="TrackersIndicator" type="Panel" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/TrackerHeader" unique_id=592170673]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 8)
 layout_mode = 2
@@ -175,34 +175,34 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_type_variation = &"PanelIndicator"
 
-[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/TrackerHeader"]
+[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel/TrackerHeader" unique_id=942544470]
 layout_mode = 2
 theme_type_variation = &"LabelH3"
 text = "Online signaling - trackers"
 
-[node name="TrackersContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel"]
+[node name="TrackersContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/TrackersPanelContainer/TrackersPanel" unique_id=1330410639]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PeersPanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer"]
+[node name="PeersPanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer" unique_id=1495545275]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PanelH1Container"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer" unique_id=1622109880]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer" unique_id=1520169509]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer" unique_id=2003595782]
 layout_mode = 2
 size_flags_horizontal = 2
 theme_type_variation = &"LabelH3"
 text = "Peers"
 
-[node name="RefuseNewButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer"]
+[node name="RefuseNewButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer" unique_id=1059295809]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(144, 0)
@@ -211,7 +211,7 @@ theme_type_variation = &"FlatButton"
 toggle_mode = true
 text = "REFUSE NEW"
 
-[node name="ChatButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer"]
+[node name="ChatButton" type="Button" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/HBoxContainer" unique_id=759848547]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 theme_type_variation = &"ButtonFlat"
@@ -219,75 +219,75 @@ toggle_mode = true
 button_group = ExtResource("3_v58fy")
 text = "Chat"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer" unique_id=1799628317]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="PeersContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/ScrollContainer"]
+[node name="PeersContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/SocketsContainer/PeersPanelContainer/VBoxContainer/ScrollContainer" unique_id=321541341]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer/VSplitContainer"]
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer/VSplitContainer" unique_id=1324013020]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer" unique_id=950868238]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"PanelH1Container"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer" unique_id=1486591582]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer"]
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer" unique_id=608163512]
 layout_mode = 2
 current_tab = 0
 tabs_visible = false
 
-[node name="ClientControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" node_paths=PackedStringArray("inspector") instance=ExtResource("4_6ede3")]
+[node name="ClientControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=66187777 node_paths=PackedStringArray("inspector") instance=ExtResource("4_6ede3")]
 unique_name_in_owner = true
 layout_mode = 2
 inspector = NodePath("../../../../../../..")
 
-[node name="LocalSignalingControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" node_paths=PackedStringArray("messages_container") instance=ExtResource("5_v58fy")]
+[node name="LocalSignalingControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=1788545686 node_paths=PackedStringArray("messages_container") instance=ExtResource("5_v58fy")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 messages_container = NodePath("../../MessagesContainer")
 metadata/_tab_index = 1
 
-[node name="TrackerControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" node_paths=PackedStringArray("messages_container") instance=ExtResource("5_2rkog")]
+[node name="TrackerControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=320473236 node_paths=PackedStringArray("messages_container") instance=ExtResource("5_2rkog")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 messages_container = NodePath("../../MessagesContainer")
 metadata/_tab_index = 2
 
-[node name="PeerControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" node_paths=PackedStringArray("messages_container") instance=ExtResource("6_xyrfc")]
+[node name="PeerControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=1086107823 node_paths=PackedStringArray("messages_container") instance=ExtResource("6_xyrfc")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 messages_container = NodePath("../../MessagesContainer")
 metadata/_tab_index = 3
 
-[node name="ChatControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" node_paths=PackedStringArray("messages_container") instance=ExtResource("4_geh7p")]
+[node name="ChatControl" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=537806546 node_paths=PackedStringArray("messages_container") instance=ExtResource("4_geh7p")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 messages_container = NodePath("../../MessagesContainer")
 metadata/_tab_index = 4
 
-[node name="MessagesContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer" node_paths=PackedStringArray("message_control") instance=ExtResource("7_6bfdn")]
+[node name="MessagesContainer" parent="VBoxContainer/VSplitContainer/VSplitContainer/PanelContainer/VBoxContainer" unique_id=1290234473 node_paths=PackedStringArray("message_control") instance=ExtResource("7_6bfdn")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 message_control = NodePath("../../../MessageControl")
 
-[node name="MessageControl" parent="VBoxContainer/VSplitContainer/VSplitContainer" instance=ExtResource("8_pnoa1")]
+[node name="MessageControl" parent="VBoxContainer/VSplitContainer/VSplitContainer" unique_id=1262393108 instance=ExtResource("8_pnoa1")]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_vertical = 3

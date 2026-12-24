@@ -104,6 +104,7 @@ enum SessionError {
 	ONLINE_SIGNALING_FAILED, 
 }
 
+
 const _SERVER_PEER_ID: int = 1
 
 
@@ -179,8 +180,7 @@ func _raise_error(p_code: int, p_message: String):
 
 func _ready() -> void:
 	if is_instance_valid(multiplayer_root_node):
-		_multiplayer_root_node_path = multiplayer_root_node.get_path()
-	
+		_multiplayer_root_node_path = multiplayer_root_node.get_path()	
 	get_tree().set_multiplayer(multiplayer_api, _multiplayer_root_node_path)
 	
 	if not multiplayer_api.peer_connected.is_connected(
@@ -245,7 +245,9 @@ func create_session() -> void:
 	
 	multiplayer_api.multiplayer_peer = multiplayer_peer
 	
-	_initiate_local_signaling()
+	if context.local_signaling:
+		_initiate_local_signaling()
+	
 	for url in context.trackers_urls:
 		_initiate_tracker(url)
 	
@@ -253,6 +255,7 @@ func create_session() -> void:
 		_terminate_session()
 		_raise_error(SessionError.CREATE_SESSION_FAILED, "Session creation failed, not signaling")
 		return
+	
 	
 	if _is_local_signaling() and not _is_online_signaling():
 		state = State.SESSION_CREATED
@@ -317,10 +320,12 @@ func join_session(p_session_id: String) -> void:
 	if not peer.valid:
 		return
 	
-	_initiate_local_signaling()
+	if context.local_signaling:
+		_initiate_local_signaling()
+	
 	for url in context.trackers_urls:
 		_initiate_tracker(url)
-	
+		
 	if not _is_local_signaling() and not _is_online_signaling():
 		_terminate_session()
 		_raise_error(SessionError.JOIN_SESSION_FAILED, "Joining session failed, not signaling")
@@ -379,7 +384,6 @@ func _terminate_session():
 	
 	for i_peer: TubePeer in _peers.values():
 		i_peer.close() # will be clean collected
-	
 	session_id = ""
 	multiplayer_peer.close()
 
@@ -405,6 +409,7 @@ func _initiate_local_signaling() -> void:
 		session_id,
 		peer_id
 	)
+	
 	if error:
 		_local_signaling_peer = null
 		_raise_error(SessionError.LOCAL_SIGNALING_FAILED, "Local signaling failed, cannot bind: {error}".format({
@@ -440,6 +445,9 @@ func _initiate_tracker(p_url: String) -> void:
 	)
 	tracker.interval_timeout.connect(
 		_on_tracker_interval_timeout.bind(tracker)
+	)
+	tracker.received_offer.connect(
+		_handle_tracker_offer.bind(tracker)
 	)
 
 
@@ -552,30 +560,11 @@ func _handle_local_signaling_data(p_data: Dictionary, p_address: String):
 		var sdp := TubeLocalSignalingPeer.get_sdp_from_signaling_data(p_data)
 		if peer.set_remote_description(type, sdp): # error
 			return
-	
-	for candidate_data in TubeLocalSignalingPeer.get_ice_candidates_from_signaling_data(p_data):
-		
-		if not TubeLocalSignalingPeer.is_ice_candidate_data_valid(candidate_data):
-			peer.raise_warning(
-				"Cannot add ice candidate, ice data invalid"
-			)
-			continue
-		
-		peer.add_ice_candidate(
-			TubeLocalSignalingPeer.get_media_from_ice_candidate_data(
-				candidate_data
-			),
-			TubeLocalSignalingPeer.get_index_from_ice_candidate_data(
-				candidate_data
-			),
-			TubeLocalSignalingPeer.get_sdp_from_ice_candidate_data(
-				candidate_data
-			)
-		)
 
 
 func _handle_tracker_answer(data: Dictionary, p_tracker: TubeTracker):
 	var from_peer_id_hash := TubeTracker.get_peer_id_hash_from_answer_data(data)
+	
 	if not context.is_peer_id_hash_valid(from_peer_id_hash):
 		p_tracker.raise_warning("answer peer id invalid")
 		return
@@ -587,10 +576,13 @@ func _handle_tracker_answer(data: Dictionary, p_tracker: TubeTracker):
 	
 	var peer: TubePeer = _peers.get(from_peer_id)
 	if null == peer:
-		peer = _initiate_peer(from_peer_id)
-		if not peer.valid:
-			return
+		p_tracker.raise_warning("receive answer from unknown peer")
+		return
 	
+	var offer_id := TubeTracker.get_offer_id_from_answer_data(data)
+	if not peer.has_tracker_offer_id() or offer_id != peer.tracker_offer_id:
+		p_tracker.raise_warning("answer offer_id does not match pending offer")
+		return
 	
 	if WebRTCPeerConnection.ConnectionState.STATE_CONNECTED == peer.get_connection_state():
 		peer.raise_warning(
@@ -603,26 +595,35 @@ func _handle_tracker_answer(data: Dictionary, p_tracker: TubeTracker):
 		var sdp := TubeTracker.get_sdp_from_answer_data(data)
 		if peer.set_remote_description(type, sdp): # error
 			return
-	
-	for candidate_data in TubeTracker.get_ice_candidates_from_answer_data(data):
-		
-		if not TubeTracker.is_ice_candidate_data_valid(candidate_data):
-			peer.raise_warning(
-				"Cannot add ice candidate, ice data invalid"
-			)
-			continue
-		
-		peer.add_ice_candidate(
-			TubeTracker.get_media_from_ice_candidate_data(
-				candidate_data
-			),
-			TubeTracker.get_index_from_ice_candidate_data(
-				candidate_data
-			),
-			TubeTracker.get_sdp_from_ice_candidate_data(
-				candidate_data
-			)
-		)
+
+
+func _handle_tracker_offer(data: Dictionary, p_tracker: TubeTracker):
+	var from_peer_id_hash := TubeTracker.get_peer_id_hash_from_offer_data(data)
+	if not context.is_peer_id_hash_valid(from_peer_id_hash):
+		p_tracker.raise_warning("offer peer id invalid")
+		return
+
+	var from_peer_id := context.get_peer_id(from_peer_id_hash)
+	if refuse_new_connections:
+		peer_refused.emit(from_peer_id)
+		return
+
+	var peer: TubePeer = _peers.get(from_peer_id)
+	if null == peer:
+		peer = _initiate_peer(from_peer_id)
+		if not peer.valid:
+			return
+
+	if WebRTCPeerConnection.ConnectionState.STATE_CONNECTED == peer.get_connection_state():
+		peer.raise_warning("Receive offer but already connected")
+		return
+
+	if peer.remote_session_description.is_empty():
+		var type := TubeTracker.get_type_from_offer_data(data)
+		var sdp := TubeTracker.get_sdp_from_offer_data(data)
+		peer.tracker_offer_id = TubeTracker.get_offer_id_from_offer_data(data)
+		if peer.set_remote_description(type, sdp): # error
+			return
 
 
 func _on_tracker_interval_timeout(p_tracker: TubeTracker):
@@ -633,6 +634,10 @@ func _on_tracker_interval_timeout(p_tracker: TubeTracker):
 
 
 func _send_signaling_data(p_peer: TubePeer, p_tracker: TubeTracker = null):
+	var info_hash := context.get_info_hash(session_id)
+	var peer_id_hash := context.get_peer_id_hash(peer_id)
+	var to_peer_id_hash := context.get_peer_id_hash(p_peer.id)
+	var description_type: String = p_peer.local_session_description.type
 	
 	if _local_signaling_peer:
 		if is_server:
@@ -643,7 +648,6 @@ func _send_signaling_data(p_peer: TubePeer, p_tracker: TubeTracker = null):
 				peer_id,
 				p_peer.id,
 				p_peer.local_session_description,
-				p_peer.ice_candidates,
 			)
 		else:
 			_local_signaling_peer.broadcast_signaling_data(
@@ -651,29 +655,44 @@ func _send_signaling_data(p_peer: TubePeer, p_tracker: TubeTracker = null):
 				session_id,
 				peer_id,
 				p_peer.id,
-				p_peer.local_session_description,
-				p_peer.ice_candidates,
+				p_peer.local_session_description
 			)
 	
-	var info_hash := context.get_info_hash(session_id)
-	var peer_id_hash := context.get_peer_id_hash(peer_id)
-	var to_peer_id_hash := context.get_peer_id_hash(p_peer.id)
+	if not _is_online_signaling():
+		return
 	
-	var to_trackers = _trackers
-	if p_tracker:
-		to_trackers = [p_tracker]
+	if description_type == "offer":
+		if not p_peer.has_tracker_offer_id():
+			p_peer.generate_tracker_offer_id()
 	
-	for i_tracker in to_trackers:
+	elif description_type == "answer":
+		if not p_peer.has_tracker_offer_id():
+			push_warning("Cannot send answer: missing offer_id")
+			return
+		
+	else:
+		push_warning("Unknown session description type: " + description_type)
+		return
+
+	for i_tracker in ([p_tracker] if p_tracker else _trackers):
 		if not i_tracker.is_open():
 			continue
-		
-		i_tracker.send_answer(
-			info_hash,
-			peer_id_hash,
-			to_peer_id_hash,
-			p_peer.local_session_description,
-			p_peer.ice_candidates,
-		)
+
+		if description_type == "offer":
+			i_tracker.send_offer(
+				info_hash,
+				peer_id_hash,
+				p_peer.tracker_offer_id,
+				p_peer.local_session_description,
+			)
+		else:
+			i_tracker.send_answer(
+				info_hash,
+				peer_id_hash,
+				to_peer_id_hash,
+				p_peer.tracker_offer_id,
+				p_peer.local_session_description,
+			)
 
 
 # PEER CONNECTION ###

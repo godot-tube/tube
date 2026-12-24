@@ -14,7 +14,7 @@ signal connection_state_changed
 #signal session_description_created # local
 #signal ice_candidate_created # local
 signal remote_description_setted
-signal ice_candidate_added(ice_candidate: Dictionary) # remote
+#signal ice_candidate_added(ice_candidate: Dictionary) # remote
 signal port_mapped(public_port: int, local_port: int)
 
 signal channel_initiated(channel: WebRTCDataChannel)
@@ -73,7 +73,11 @@ class WebRTCSdp extends RefCounted:
 		tcp_type = tcp_type
 
 
+const TRACKER_OFFER_ID_CHARS := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+
 var id: int
+var tracker_offer_id : StringName = ""
 
 var valid := true
 var error_message: String
@@ -123,6 +127,20 @@ func _init(p_peer_id: int) -> void:
 func raise_warning(message: String):
 	push_warning(message)
 	warning_raised.emit(message)
+
+
+func generate_tracker_offer_id() -> void:
+	var random_bytes := Crypto.new().generate_random_bytes(20)
+	var offer_id := ""
+
+	for byte in random_bytes:
+		offer_id += TRACKER_OFFER_ID_CHARS.substr(byte % TRACKER_OFFER_ID_CHARS.length(), 1)
+	
+	tracker_offer_id = offer_id
+
+
+func has_tracker_offer_id() -> bool:
+	return not tracker_offer_id.is_empty()
 
 
 func _initialize(p_config: Dictionary) -> Error:
@@ -191,6 +209,7 @@ func _set_local_description(p_type: String, p_sdp: String):
 	
 	if is_signaling_ready() and not is_attempting_connection():
 		match_remaining_ports()
+		_add_candidates_to_description()
 		signaling_readied.emit()
 	
 	return error
@@ -227,7 +246,21 @@ func _on_ice_candidate_created(p_media: String, p_index: int, p_sdp: String):
 	
 	if is_signaling_ready() and not is_attempting_connection():
 		match_remaining_ports()
+		_add_candidates_to_description()
 		signaling_readied.emit()
+
+
+func _add_candidates_to_description() -> void:
+	# Build tracker SDP with gathered ICE candidates.
+	local_session_description.sdp = local_session_description.sdp.trim_suffix("\r\n")
+
+	for candidate in ice_candidates:
+		var line: String = candidate.sdp
+		if not line.begins_with("a="):
+			line = "a=" + line
+		local_session_description.sdp += "\r\n" + line
+
+	local_session_description.sdp += "\r\na=end-of-candidates\r\n"
 
 
 func _set_remote_description(p_type: String, p_sdp: String) -> Error:
@@ -247,27 +280,27 @@ func _set_remote_description(p_type: String, p_sdp: String) -> Error:
 	return error
 
 
-func _add_ice_candidate(media: String, index: int, name: String) -> Error:
-	var error = connection.add_ice_candidate(
-		media,
-		index,
-		name,
-	)
-	
-	if error:
-		raise_warning(
-			"Cannot add ice candidate: {error}".format({
-				"error": error_string(error)
-		}))
-		return error
-	
-	ice_candidate_added.emit({
-		"media": media,
-		"index": index,
-		"name": name,
-	})
-	
-	return error
+#func _add_ice_candidate(media: String, index: int, name: String) -> Error:
+#	var error = connection.add_ice_candidate(
+#		media,
+#		index,
+#		name,
+#	)
+#	
+#	if error:
+#		raise_warning(
+#			"Cannot add ice candidate: {error}".format({
+#				"error": error_string(error)
+#		}))
+#		return error
+#	
+#	ice_candidate_added.emit({
+#		"media": media,
+#		"index": index,
+#		"name": name,
+#	})
+#	
+#	return error
 
 
 func _poll() -> Error:
@@ -431,6 +464,7 @@ func _process(delta: float):
 	if gathering_changed or signaling_changed:
 		if is_signaling_ready() and not is_attempting_connection():
 			match_remaining_ports()
+			_add_candidates_to_description()
 			signaling_readied.emit()
 	
 	
