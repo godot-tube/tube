@@ -107,9 +107,9 @@ var peer: TubePeer:
 			peer.remote_description_setted.disconnect(
 				_on_peer_remote_description_setted
 			)
-			peer.ice_candidate_added.disconnect(
-				_on_peer_ice_candidate_added
-			)
+			#peer.ice_candidate_added.disconnect(
+			#	_on_peer_ice_candidate_added
+			#)
 		
 		if null != x:
 			x.warning_raised.connect(
@@ -151,9 +151,9 @@ var peer: TubePeer:
 			x.remote_description_setted.connect(
 				_on_peer_remote_description_setted
 			)
-			x.ice_candidate_added.connect(
-				_on_peer_ice_candidate_added
-			)
+			#x.ice_candidate_added.connect(
+			#	_on_peer_ice_candidate_added
+			#)
 		
 		peer = x
 		update()
@@ -381,10 +381,10 @@ func _on_peer_remote_description_setted():
 	update()
 
 
-func _on_peer_ice_candidate_added(ice_candidate: Dictionary): # remote
-	add_message_item_control(
-		"Ice candidate added: {candidate}".format({
-			"candidate": ice_candidate
-		})
-	)
-	update()
+#func _on_peer_ice_candidate_added(ice_candidate: Dictionary): # remote
+#	add_message_item_control(
+#		"Ice candidate added: {candidate}".format({
+#			"candidate": ice_candidate
+#		})
+#	)
+#	update()

@@ -91,7 +91,7 @@ func broadcast_signaling_data(
 	p_peer_id: int,
 	p_to_peer_id: int,
 	description: Dictionary,
-	ice_candidates: Array
+	#ice_candidates: Array
 ) -> Error:
 	var data := {
 		"app_id": p_app_id,
@@ -99,7 +99,7 @@ func broadcast_signaling_data(
 		"peer_id": p_peer_id,
 		"type": description.type,
 		"sdp": description.sdp,
-		"ice_candidates": ice_candidates,
+		#"ice_candidates": ice_candidates,
 	}
 	
 	var destination_port := get_port(
@@ -145,7 +145,6 @@ func send_signaling_data(
 	p_peer_id: int,
 	p_to_peer_id: int,
 	description: Dictionary,
-	ice_candidates: Array
 ) -> Error:
 	var data := {
 		"app_id": p_app_id,
@@ -153,7 +152,7 @@ func send_signaling_data(
 		"peer_id": p_peer_id,
 		"type": description.type,
 		"sdp": description.sdp,
-		"ice_candidates": ice_candidates,
+		#"ice_candidates": ice_candidates,
 	}
 	
 	var destination_port := get_port(
@@ -235,13 +234,13 @@ func _handle_signaling_data(p_data: Variant):
 		raise_warning("type invalid data type")
 		return
 	
-	if not p_data.has("ice_candidates"):
-		raise_warning("signaling data has no ice_candidates")
-		return
-	
-	if not p_data.ice_candidates is Array:
-		raise_warning("ice_candidates invalid data type")
-		return
+	#if not p_data.has("ice_candidates"):
+	#	raise_warning("signaling data has no ice_candidates")
+	#	return
+	#
+	#if not p_data.ice_candidates is Array:
+	#	raise_warning("ice_candidates invalid data type")
+	#	return
 	
 	received_signaling_data.emit(
 		p_data, udp_peer.get_packet_ip()

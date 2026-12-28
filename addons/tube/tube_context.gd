@@ -21,6 +21,9 @@ const _APP_ID_CHARACTER_SET := "!#$%&()*+,-./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi
 ## For readability by players, consider removing ambiguous characters (e.g., oO0, ilj1I, z2).
 @export_multiline var session_id_characters_set: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890"
 
+## Enable or disable local signaling. Local signaling should generally remain enabled. Disable it primarily for debugging purposes. Local signaling is unavailable on Web builds.
+@export var local_signaling := true
+
 ## List of tracker server URLs used for session signaling.
 @export var trackers_urls: Array[String] = []
 

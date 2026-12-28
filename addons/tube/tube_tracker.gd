@@ -8,6 +8,7 @@ signal failed
 signal connected
 signal disconnected
 signal received_answer(data: Dictionary)
+signal received_offer(data: Dictionary)
 signal interval_timeout
 
 
@@ -154,21 +155,42 @@ func send_answer(
 	p_info_hash: String,
 	p_peer_id_hash: String,
 	p_to_peer_id_hash: String,
-	description: Dictionary,
-	ice_candidates: Array
+	p_offer_id: String,
+	description: Dictionary
 ) -> Error:
 	return send_data({
 		"action": "announce",
 		"info_hash": p_info_hash,
 		"peer_id": p_peer_id_hash,
-		
+
 		"to_peer_id": p_to_peer_id_hash,
 		"answer": {
-			"type": description.type,
+			"type": "answer",
 			"sdp": description.sdp,
-			"ice_candidates": ice_candidates,
 		},
-		"offer_id": "0",
+		"offer_id": p_offer_id,
+	})
+
+func send_offer(
+	p_info_hash: String,
+	p_peer_id_hash: String,
+	p_offer_id: String,
+	description: Dictionary
+) -> Error:
+	return send_data({
+		"action": "announce",
+		"info_hash": p_info_hash,
+		"peer_id": p_peer_id_hash,
+
+		"uploaded": 0,
+		"downloaded": 0,
+		"offers": [{
+			"offer": {
+				"type": "offer",
+				"sdp": description.sdp,
+			},
+			"offer_id": p_offer_id,
+		}],
 	})
 
 
@@ -190,19 +212,67 @@ func _received_packet(p_packet: PackedByteArray):
 		return
 	
 	received_data.emit(data)
-	if data.has("answer"):
+	if data.has("offer"):
+		_handle_offer(data)
+	elif data.has("answer"):
 		_handle_answer(data)
-		return
+	else:
+		_handle_announce(data)
 	
-	_handle_announce(data)
+func _handle_offer(p_data: Dictionary):
+	if not p_data.has("peer_id"):
+		raise_warning("offer data has no peer_id")
+		return
 
+	if not p_data.peer_id is String:
+		raise_warning("peer_id invalid data type")
+		return
+
+	if not p_data.has("offer_id"):
+		raise_warning("offer data has no offer_id")
+		return
+
+	if not p_data.offer_id is String:
+		raise_warning("offer_id invalid data type")
+		return
+
+	if not p_data.has("offer"):
+		raise_warning("offer data has no offer")
+		return
+
+	if not p_data.offer is Dictionary:
+		raise_warning("offer invalid data type")
+		return
+
+	var offer: Dictionary = p_data.offer
+	if not offer.has("type"):
+		raise_warning("offer data has no type")
+		return
+
+	if not offer.type is String:
+		raise_warning("type invalid data type")
+		return
+
+	if offer.type != "offer":
+		raise_warning("offer type is not offer")
+		return
+
+	if not offer.has("sdp"):
+		raise_warning("offer data has no sdp")
+		return
+
+	if not offer.sdp is String:
+		raise_warning("sdp invalid data type")
+		return
+
+	received_offer.emit(p_data)
 
 func _handle_announce(p_data: Dictionary):
 	if not p_data.has("interval"):
 		raise_warning("announce data has no interval")
 		return
 	
-	if not p_data.interval is float:
+	if not p_data.interval is float and not p_data.interval is int:
 		raise_warning("interval invalid data type")
 		return
 	
@@ -247,14 +317,6 @@ func _handle_answer(p_data: Dictionary):
 		raise_warning("type invalid data type")
 		return
 	
-	if not answer.has("ice_candidates"):
-		raise_warning("answer data has no ice_candidates")
-		return
-	
-	if not answer.ice_candidates is Array:
-		raise_warning("ice_candidates invalid data type")
-		return
-	
 	received_answer.emit(p_data)
 
 
@@ -273,6 +335,21 @@ static func get_sdp_from_answer_data(p_data: Dictionary) -> String:
 static func get_ice_candidates_from_answer_data(p_data: Dictionary) -> Array:
 	return p_data.answer.ice_candidates
 
+static func get_offer_id_from_answer_data(p_data: Dictionary) -> String:
+	return p_data.offer_id
+
+static func get_peer_id_hash_from_offer_data(p_data: Dictionary) -> String:
+	return p_data.peer_id
+
+
+static func get_offer_id_from_offer_data(p_data: Dictionary) -> String:
+	return p_data.offer_id
+
+static func get_type_from_offer_data(p_data: Dictionary) -> String:
+	return p_data.offer.type
+
+static func get_sdp_from_offer_data(p_data: Dictionary) -> String:
+	return p_data.offer.sdp
 
 static func is_ice_candidate_data_valid(p_data: Variant) -> bool:
 	if not p_data is Dictionary:
